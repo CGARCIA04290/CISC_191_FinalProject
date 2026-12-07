@@ -16,6 +16,7 @@ public class Piece {
 	
 	
 	
+	
 	public Color getColor() {
 		return this.color;
 	}
