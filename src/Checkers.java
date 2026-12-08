@@ -1,5 +1,5 @@
 
-public class Checker {
+public class Checkers {
 
 	    // Create an 8x8 board
 	    private static char[][] board = new char[8][8];
@@ -22,7 +22,7 @@ public class Checker {
 
 	            for (int col = 0; col < 8; col++) {
 // This checks whether we're in the top three rows and on a playable square.
-//The % 2 checks whether the row and column combination produces an odd number.
+// The % 2 checks whether the row and column combination produces an odd number.
 	                // Black pieces occupy the top 3 rows
 	                if (row < 3 && (row + col) % 2 == 1) {
 	                    board[row][col] = 'B';
@@ -58,6 +58,10 @@ public class Checker {
 
 	            System.out.println();
 	        }
+	    }
+	    
+	    public enum PlayerColor {
+	    	RED , BLACK 
 	    }
 	}
 
