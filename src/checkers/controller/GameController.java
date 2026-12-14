@@ -81,15 +81,17 @@ public class GameController {
         if (selectedRow != -1) {
 
             view.setSquareSelected(
-                selectedRow, selectedCol, false
-            );
+                selectedRow, selectedCol, false);
         }
 
         selectedRow = -1;
         selectedCol = -1;
 
-        view.setStatus("Game restarted!");
+        view.setStatus("Game restarted successfully!");
+
         view.setTurnLabel("Red's Turn");
+
+        System.out.println("Restart button clicked!");
     }
 }
 

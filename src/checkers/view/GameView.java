@@ -115,6 +115,8 @@ public class GameView extends JFrame {
                 new Color(120, 75, 45)
             );
         }
+        squares[row][col].setOpaque(true);
+        squares[row][col].setContentAreaFilled(true);
     }
 
     // Update whose turn it is
