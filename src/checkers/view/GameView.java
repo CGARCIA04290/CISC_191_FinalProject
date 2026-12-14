@@ -21,76 +21,92 @@ public class GameView extends JFrame {
 
     // Restart button
     private JButton restartButton;
+    
+    private JLabel redCountLabel;
+    private JLabel blackCountLabel;
+    
+   
 
-    public GameView() {
 
-        setTitle("Two Player Checkers");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLayout(new BorderLayout(10, 10));
+public GameView() {
 
-        // Top panel
-        JPanel topPanel = new JPanel();
+    setTitle("Two Player Checkers");
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    setLayout(new BorderLayout(10, 10));
 
-        turnLabel = new JLabel("Red's Turn");
-        turnLabel.setFont(new Font("Arial", Font.BOLD, 22));
+    // Initialize labels BEFORE adding them to panels
+    turnLabel = new JLabel("Red's Turn");
+    redCountLabel = new JLabel("Red Pieces: 12");
+    blackCountLabel = new JLabel("Black Pieces: 12");
 
-        topPanel.add(turnLabel);
+    turnLabel.setFont(new Font("Arial", Font.BOLD, 22));
 
-        add(topPanel, BorderLayout.NORTH);
+    // Top panel
+    JPanel topPanel = new JPanel(new GridLayout(2, 1));
 
-        // Create the checkerboard
-        JPanel boardPanel = new JPanel(
-            new GridLayout(SIZE, SIZE)
-        );
+    topPanel.add(turnLabel);
 
-        for (int row = 0; row < SIZE; row++) {
+    JPanel countPanel = new JPanel();
 
-            for (int col = 0; col < SIZE; col++) {
+    countPanel.add(redCountLabel);
+    countPanel.add(blackCountLabel);
 
-                JButton square = new JButton();
+    topPanel.add(countPanel);
 
-                square.setFont(
-                    new Font("Arial", Font.BOLD, 24)
-                );
+    add(topPanel, BorderLayout.NORTH);
 
-                square.setFocusPainted(false);
+    // Create the checkerboard
+    JPanel boardPanel = new JPanel(
+        new GridLayout(SIZE, SIZE)
+    );
 
-                // Alternate square colors
-                if ((row + col) % 2 == 0) {
-                    square.setBackground(new Color(238, 216, 180));
-                } else {
-                    square.setBackground(new Color(120, 75, 45));
-                }
+    for (int row = 0; row < SIZE; row++) {
 
-                squares[row][col] = square;
+        for (int col = 0; col < SIZE; col++) {
 
-                boardPanel.add(square);
+            JButton square = new JButton();
+
+            square.setFont(
+                new Font("Arial", Font.BOLD, 24)
+            );
+
+            square.setFocusPainted(false);
+            square.setOpaque(true);
+            square.setContentAreaFilled(true);
+
+            // Alternate square colors
+            if ((row + col) % 2 == 0) {
+                square.setBackground(new Color(238, 216, 180));
+            } else {
+                square.setBackground(new Color(120, 75, 45));
             }
+
+            squares[row][col] = square;
+            boardPanel.add(square);
         }
-
-        add(boardPanel, BorderLayout.CENTER);
-
-        // Bottom panel
-        JPanel bottomPanel = new JPanel(
-            new BorderLayout()
-        );
-
-        statusLabel = new JLabel("Welcome to Checkers!");
-        restartButton = new JButton("Restart Game");
-
-        bottomPanel.add(statusLabel, BorderLayout.CENTER);
-        bottomPanel.add(restartButton, BorderLayout.EAST);
-
-        add(bottomPanel, BorderLayout.SOUTH);
-
-        setSize(650, 700);
-        setLocationRelativeTo(null);
-        setVisible(true);
     }
 
+    add(boardPanel, BorderLayout.CENTER);
+
+    // Bottom panel
+    JPanel bottomPanel = new JPanel(new BorderLayout());
+
+    statusLabel = new JLabel("Welcome to Checkers!");
+    restartButton = new JButton("Restart Game");
+
+    bottomPanel.add(statusLabel, BorderLayout.CENTER);
+    bottomPanel.add(restartButton, BorderLayout.EAST);
+
+    add(bottomPanel, BorderLayout.SOUTH);
+
+    setSize(650, 700);
+    setLocationRelativeTo(null);
+    setVisible(true);
+}
+
+
     // Allow controller to listen for square clicks
-    public void addSquareListener(
-        int row, int col, ActionListener listener) {
+    public void addSquareListener(int row, int col, ActionListener listener) {
 
         squares[row][col].addActionListener(listener);
     }
@@ -98,22 +114,21 @@ public class GameView extends JFrame {
     // Change the appearance of a square
 
 
+
 public void setSquareText(int row, int col, String text) {
 
     squares[row][col].setText("");
 
-    if (text.equals("R")) {
-        squares[row][col].setIcon(null);
+    if (text.equals("R") || text.equals("RK")) {
+
         squares[row][col].setForeground(Color.RED);
-        squares[row][col].setText("●");
-    }
-    else if (text.equals("B")) {
-        squares[row][col].setIcon(null);
+        squares[row][col].setText(text.equals("RK") ? "♛" : "●");
+
+    } else if (text.equals("B") || text.equals("BK")) {
+
         squares[row][col].setForeground(Color.BLACK);
-        squares[row][col].setText("●");
-    }
-    else {
-        squares[row][col].setText("");
+        squares[row][col].setText(text.equals("BK") ? "♛" : "●");
+
     }
 
     squares[row][col].setFont(
@@ -121,11 +136,8 @@ public void setSquareText(int row, int col, String text) {
     );
 }
 
-
-
     // Highlight a selected square
-    public void setSquareSelected(
-        int row, int col, boolean selected) {
+    public void setSquareSelected(int row, int col, boolean selected) {
 
         if (selected) {
             squares[row][col].setBackground(Color.YELLOW);
@@ -156,5 +168,13 @@ public void setSquareText(int row, int col, String text) {
     public void addRestartListener(ActionListener listener) {
         restartButton.addActionListener(listener);
     }
+    
+    public void setPieceCounts(int redCount, int blackCount) {
+
+        redCountLabel.setText("Red Pieces: " + redCount);
+
+        blackCountLabel.setText("Black Pieces: " + blackCount);
+    }
+    
 }
 

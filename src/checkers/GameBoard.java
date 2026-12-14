@@ -2,7 +2,7 @@
 package checkers;
 
 import java.util.ArrayList;
-
+import checkers.pieces.King;
 import checkers.pieces.Piece;
 import checkers.pieces.Man;
 
@@ -76,11 +76,12 @@ public class GameBoard {
     }
 
 
+
 public void movePiece(int fromRow, int fromCol,
                       int toRow, int toCol)
                       throws InvalidMoveException {
 
-    // Check that the positions are inside the board
+    // Check that both positions are inside the board
     if (fromRow < 0 || fromRow >= SIZE ||
         fromCol < 0 || fromCol >= SIZE ||
         toRow < 0 || toRow >= SIZE ||
@@ -89,31 +90,89 @@ public void movePiece(int fromRow, int fromCol,
         throw new InvalidMoveException("Position is outside the board.");
     }
 
-    // Find the piece being moved
+    // Find the moving piece
     Piece piece = board[fromRow][fromCol];
 
     if (piece == null) {
         throw new InvalidMoveException("There is no piece in that square.");
     }
 
-    // Make sure the destination is empty
+    // Check destination
     if (board[toRow][toCol] != null) {
         throw new InvalidMoveException("That square is occupied.");
     }
 
-    // Check whether the piece can move there
-    if (!piece.canMove(toRow, toCol)) {
-        throw new InvalidMoveException("That piece cannot move there.");
+    int rowDifference = toRow - fromRow;
+    int colDifference = toCol - fromCol;
+
+    // Check for a normal move
+    if (Math.abs(rowDifference) == 1 &&
+        Math.abs(colDifference) == 1) {
+
+        if (!piece.canMove(toRow, toCol)) {
+            throw new InvalidMoveException("That piece cannot move there.");
+        }
+
     }
 
-    // Update the board
+    // Check for a capturing move
+    else if (Math.abs(rowDifference) == 2 &&
+             Math.abs(colDifference) == 2) {
+
+        int middleRow = (fromRow + toRow) / 2;
+        int middleCol = (fromCol + toCol) / 2;
+
+        Piece capturedPiece = board[middleRow][middleCol];
+
+        // There must be an opponent's piece in the middle
+        if (capturedPiece == null) {
+            throw new InvalidMoveException("There is no piece to capture.");
+        }
+
+        if (capturedPiece.getColor() == piece.getColor()) {
+            throw new InvalidMoveException("You cannot capture your own piece.");
+        }
+
+        // Regular pieces can only capture forward
+        if (!piece.isKing()) {
+            if (piece.getColor() == PlayerColor.RED && rowDifference != -2) {
+                throw new InvalidMoveException("Red pieces must capture forward.");
+            }
+
+            if (piece.getColor() == PlayerColor.BLACK && rowDifference != 2) {
+                throw new InvalidMoveException("Black pieces must capture forward.");
+            }
+        }
+
+        // Remove captured piece from board and collection
+        board[middleRow][middleCol] = null;
+        pieces.remove(capturedPiece);
+
+    }
+
+    else {
+        throw new InvalidMoveException("Invalid movement distance.");
+    }
+
+    // Move the piece
     board[toRow][toCol] = piece;
     board[fromRow][fromCol] = null;
 
-    // Update the piece's internal position
     piece.setPosition(toRow, toCol);
+
+    // Promote to king
+    if (piece instanceof Man) {
+
+        if ((piece.getColor() == PlayerColor.RED && toRow == 0) ||
+            (piece.getColor() == PlayerColor.BLACK && toRow == 7)) {
+
+            Piece king = new King(piece.getColor(), toRow, toCol);
+
+            board[toRow][toCol] = king;
+            pieces.set(pieces.indexOf(piece), king);
+        }
+    }
 }
 
-    
 }
 

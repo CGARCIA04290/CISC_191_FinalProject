@@ -51,107 +51,133 @@ public class GameController {
 
     // Handle a square being clicked
 
-private void handleSquareClick(int row, int col) {
+    private void handleSquareClick(int row, int col) 
+    {
+    	if (model.isGameOver()) {
+    	    view.setStatus(model.getWinner());
+    	    return;
+    	}
+    	// First click: select a piece
+    	if (selectedRow == -1) {
 
-    // First click: select a piece
-    if (selectedRow == -1) {
+    		Piece piece = model.getPieceAt(row, col);
 
-        Piece piece = model.getPieceAt(row, col);
+    		if (piece == null) {
+    			view.setStatus("Select a square containing a piece.");
+    			return;
+    		}
 
-        if (piece == null) {
-            view.setStatus("Select a square containing a piece.");
-            return;
-        }
+    		if (piece.getColor() != model.getCurrentTurn()) {
+    			view.setStatus("That is not your piece!");
+    			return;
+    		}
 
-        if (piece.getColor() != model.getCurrentTurn()) {
-            view.setStatus("That is not your piece!");
-            return;
-        }
+    		selectedRow = row;
+    		selectedCol = col;
 
-        selectedRow = row;
-        selectedCol = col;
+    		view.setSquareSelected(row, col, true);
+    		view.setStatus("Piece selected. Choose a destination.");
 
-        view.setSquareSelected(row, col, true);
-        view.setStatus("Piece selected. Choose a destination.");
+    	} else {
 
-    } else {
-
-        // Second click: attempt to move
-        try {
+    		// Second click: attempt to move
+    		try {
 
             model.movePiece(selectedRow, selectedCol, row, col);
 
             // Refresh the board
             updateBoardDisplay();
+          ///////  
+            if (model.isGameOver()) {
 
+                view.setStatus(model.getWinner());
+
+            } else {
+
+                view.setTurnLabel(model.getCurrentTurn() + "'s Turn");
+                view.setStatus("Move successful!");
+
+            }
             // Update the turn label
             view.setTurnLabel(model.getCurrentTurn() + "'s Turn");
 
             view.setStatus("Move successful!");
 
-        } catch (InvalidMoveException e) {
+    		} catch (InvalidMoveException e) {
 
             view.setStatus(e.getMessage());
 
-        }
+    		}
 
-        // Clear selection
-        view.setSquareSelected(selectedRow, selectedCol, false);
+    		// Clear selection
+    		view.setSquareSelected(selectedRow, selectedCol, false);
 
-        selectedRow = -1;
-        selectedCol = -1;
+    		selectedRow = -1;
+    		selectedCol = -1;
+    	}
     }
-}
 
 
     // Restart selection
-    private void restartGame() {
+	private void restartGame() 
+	{
 
-        if (selectedRow != -1) {
+		// Reset the model
+		model.resetGame();
 
-            view.setSquareSelected(
-                selectedRow, selectedCol, false);
-        }
+		// Clear selected square
+		selectedRow = -1;
+		selectedCol = -1;
 
-        selectedRow = -1;
-        selectedCol = -1;
+		// Refresh the board and piece counts
+		updateBoardDisplay();
 
-        view.setStatus("Game restarted successfully!");
+		// Reset turn and status messages
+		view.setTurnLabel("RED's Turn");
+		view.setStatus("New game started!");
 
-        view.setTurnLabel("Red's Turn");
 
-        System.out.println("Restart button clicked!");
-    }
+	}
     
 
-    private void updateBoardDisplay() {
+    private void updateBoardDisplay() 
+    {
 
-    	for (int row = 0; row < 8; row++) {
-        for (int col = 0; col < 8; col++) {
+    	for (int row = 0; row < 8; row++) 
+    	{
+    		for (int col = 0; col < 8; col++) 
+    		{
+    			Piece piece = model.getPieceAt(row, col);
 
-            Piece piece = model.getPieceAt(row, col);
-
-            if (piece == null) {
-                view.setSquareText(row, col, "");
-            } else if (piece.getColor() == PlayerColor.RED) {
-
-                if (piece instanceof King) {
+    			if (piece == null) 
+    			{
+    				view.setSquareText(row, col, "");
+    			} 
+    			else if (piece.getColor() == PlayerColor.RED)
+    			{
+                if (piece instanceof King) 
+                {
                     view.setSquareText(row, col, "RK");
-                } else {
+                } else 
+                {
                     view.setSquareText(row, col, "R");
                 }
 
-            } else {
+    			} else {
 
-                if (piece instanceof King) {
+                if (piece instanceof King) 
+                {
                     view.setSquareText(row, col, "BK");
                 } else {
                     view.setSquareText(row, col, "B");
-                }
-            }
-        }
+                		}
+    					}
+    		}
+    	}
+    	view.setPieceCounts(
+    		    model.getRedPlayer().getPieceCount(),
+    		    model.getBlackPlayer().getPieceCount());
     }
-}
 
     
 }

@@ -39,28 +39,88 @@ public class GameModel {
         return board.getPiece(row, col);
     }
 
-    public void movePiece(int fromRow, int fromCol,
-                          int toRow, int toCol)
-                          throws InvalidMoveException {
 
-        Piece piece = board.getPiece(fromRow, fromCol);
+public void movePiece(int fromRow, int fromCol,
+                      int toRow, int toCol)
+                      throws InvalidMoveException {
+	if (isGameOver()) {
+	    throw new InvalidMoveException("The game is already over!");
+	}
+    Piece piece = board.getPiece(fromRow, fromCol);
 
-        if (piece == null) {
-            throw new InvalidMoveException("No piece selected.");
-        }
+    if (piece == null) {
+        throw new InvalidMoveException("No piece selected.");
+    }
 
-        if (piece.getColor() != currentTurn) {
-            throw new InvalidMoveException("It is not your turn.");
-        }
+    if (piece.getColor() != currentTurn) {
+        throw new InvalidMoveException("It is not your turn.");
+    }
 
-        board.movePiece(fromRow, fromCol, toRow, toCol);
+    // Check whether this move captures an opponent
+    boolean isCapture = Math.abs(toRow - fromRow) == 2;
 
-        // Switch turns after a successful move
-        if (currentTurn == PlayerColor.RED) {
-            currentTurn = PlayerColor.BLACK;
+    PlayerColor opponentColor =
+        currentTurn == PlayerColor.RED
+        ? PlayerColor.BLACK
+        : PlayerColor.RED;
+
+    // Perform the move
+    board.movePiece(fromRow, fromCol, toRow, toCol);
+
+    // Update captured player's piece count
+    if (isCapture) {
+
+        if (opponentColor == PlayerColor.RED) {
+            redPlayer.removePiece();
         } else {
-            currentTurn = PlayerColor.RED;
+            blackPlayer.removePiece();
         }
     }
+
+    // Switch turns
+    if (currentTurn == PlayerColor.RED) {
+        currentTurn = PlayerColor.BLACK;
+    } else {
+        currentTurn = PlayerColor.RED;
+    }
+}
+
+
+
+public boolean isGameOver() {
+
+    // Check whether either player has lost all pieces
+    return redPlayer.getPieceCount() == 0 ||
+           blackPlayer.getPieceCount() == 0;
+}
+
+public String getWinner() {
+
+    if (redPlayer.getPieceCount() == 0) {
+        return "Black wins!";
+    }
+
+    if (blackPlayer.getPieceCount() == 0) {
+        return "Red wins!";
+    }
+
+    return "Game is still in progress.";
+}
+
+
+
+public void resetGame() {
+
+    // Create a fresh board with 24 pieces
+    board = new GameBoard();
+
+    // Reset both players
+    redPlayer = new Player(PlayerColor.RED);
+    blackPlayer = new Player(PlayerColor.BLACK);
+
+    // Red starts again
+    currentTurn = PlayerColor.RED;
+}
+
 }
 
