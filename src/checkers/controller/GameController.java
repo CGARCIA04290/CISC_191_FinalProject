@@ -4,11 +4,17 @@ package checkers.controller;
 import checkers.view.GameView;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import checkers.GameModel;
+import checkers.PlayerColor;
+import checkers.pieces.Piece;
+import checkers.pieces.King;
+import checkers.InvalidMoveException;
 
 public class GameController {
 
     private GameView view;
-
+    private GameModel model;
+    
     // Remember the selected square
     private int selectedRow = -1;
     private int selectedCol = -1;
@@ -16,6 +22,8 @@ public class GameController {
     public GameController(GameView view) {
 
         this.view = view;
+        this.model = new GameModel();
+        updateBoardDisplay();
 
         // Listen for clicks on all 64 squares
         for (int row = 0; row < 8; row++) {
@@ -42,38 +50,59 @@ public class GameController {
     }
 
     // Handle a square being clicked
-    private void handleSquareClick(int row, int col) {
 
-        // If no square is selected
-        if (selectedRow == -1) {
+private void handleSquareClick(int row, int col) {
 
-            selectedRow = row;
-            selectedCol = col;
+    // First click: select a piece
+    if (selectedRow == -1) {
 
-            view.setSquareSelected(row, col, true);
+        Piece piece = model.getPieceAt(row, col);
 
-            view.setStatus(
-                "Selected square: " + row + ", " + col
-            );
-
-        } else {
-
-            // Deselect the previous square
-            view.setSquareSelected(
-                selectedRow, selectedCol, false
-            );
-
-            // Select the newly clicked square
-            selectedRow = row;
-            selectedCol = col;
-
-            view.setSquareSelected(row, col, true);
-
-            view.setStatus(
-                "Selected square: " + row + ", " + col
-            );
+        if (piece == null) {
+            view.setStatus("Select a square containing a piece.");
+            return;
         }
+
+        if (piece.getColor() != model.getCurrentTurn()) {
+            view.setStatus("That is not your piece!");
+            return;
+        }
+
+        selectedRow = row;
+        selectedCol = col;
+
+        view.setSquareSelected(row, col, true);
+        view.setStatus("Piece selected. Choose a destination.");
+
+    } else {
+
+        // Second click: attempt to move
+        try {
+
+            model.movePiece(selectedRow, selectedCol, row, col);
+
+            // Refresh the board
+            updateBoardDisplay();
+
+            // Update the turn label
+            view.setTurnLabel(model.getCurrentTurn() + "'s Turn");
+
+            view.setStatus("Move successful!");
+
+        } catch (InvalidMoveException e) {
+
+            view.setStatus(e.getMessage());
+
+        }
+
+        // Clear selection
+        view.setSquareSelected(selectedRow, selectedCol, false);
+
+        selectedRow = -1;
+        selectedCol = -1;
     }
+}
+
 
     // Restart selection
     private void restartGame() {
@@ -93,5 +122,37 @@ public class GameController {
 
         System.out.println("Restart button clicked!");
     }
+    
+
+    private void updateBoardDisplay() {
+
+    	for (int row = 0; row < 8; row++) {
+        for (int col = 0; col < 8; col++) {
+
+            Piece piece = model.getPieceAt(row, col);
+
+            if (piece == null) {
+                view.setSquareText(row, col, "");
+            } else if (piece.getColor() == PlayerColor.RED) {
+
+                if (piece instanceof King) {
+                    view.setSquareText(row, col, "RK");
+                } else {
+                    view.setSquareText(row, col, "R");
+                }
+
+            } else {
+
+                if (piece instanceof King) {
+                    view.setSquareText(row, col, "BK");
+                } else {
+                    view.setSquareText(row, col, "B");
+                }
+            }
+        }
+    }
+}
+
+    
 }
 

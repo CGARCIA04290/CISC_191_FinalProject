@@ -2,8 +2,10 @@
 package checkers.view;
 
 import java.awt.*;
+import javax.swing.BorderFactory;
 import java.awt.event.ActionListener;
 import javax.swing.*;
+import java.awt.Color;
 
 public class GameView extends JFrame {
 
@@ -94,11 +96,32 @@ public class GameView extends JFrame {
     }
 
     // Change the appearance of a square
-    public void setSquareText(
-        int row, int col, String text) {
 
-        squares[row][col].setText(text);
+
+public void setSquareText(int row, int col, String text) {
+
+    squares[row][col].setText("");
+
+    if (text.equals("R")) {
+        squares[row][col].setIcon(null);
+        squares[row][col].setForeground(Color.RED);
+        squares[row][col].setText("●");
     }
+    else if (text.equals("B")) {
+        squares[row][col].setIcon(null);
+        squares[row][col].setForeground(Color.BLACK);
+        squares[row][col].setText("●");
+    }
+    else {
+        squares[row][col].setText("");
+    }
+
+    squares[row][col].setFont(
+        new java.awt.Font("Arial", java.awt.Font.BOLD, 42)
+    );
+}
+
+
 
     // Highlight a selected square
     public void setSquareSelected(

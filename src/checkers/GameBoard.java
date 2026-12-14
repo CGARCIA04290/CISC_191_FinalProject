@@ -75,5 +75,45 @@ public class GameBoard {
         return pieces.size();
     }
 
+
+public void movePiece(int fromRow, int fromCol,
+                      int toRow, int toCol)
+                      throws InvalidMoveException {
+
+    // Check that the positions are inside the board
+    if (fromRow < 0 || fromRow >= SIZE ||
+        fromCol < 0 || fromCol >= SIZE ||
+        toRow < 0 || toRow >= SIZE ||
+        toCol < 0 || toCol >= SIZE) {
+
+        throw new InvalidMoveException("Position is outside the board.");
+    }
+
+    // Find the piece being moved
+    Piece piece = board[fromRow][fromCol];
+
+    if (piece == null) {
+        throw new InvalidMoveException("There is no piece in that square.");
+    }
+
+    // Make sure the destination is empty
+    if (board[toRow][toCol] != null) {
+        throw new InvalidMoveException("That square is occupied.");
+    }
+
+    // Check whether the piece can move there
+    if (!piece.canMove(toRow, toCol)) {
+        throw new InvalidMoveException("That piece cannot move there.");
+    }
+
+    // Update the board
+    board[toRow][toCol] = piece;
+    board[fromRow][fromCol] = null;
+
+    // Update the piece's internal position
+    piece.setPosition(toRow, toCol);
+}
+
+    
 }
 
