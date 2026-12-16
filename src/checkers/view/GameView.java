@@ -7,6 +7,15 @@ import java.awt.event.ActionListener;
 import javax.swing.*;
 import java.awt.Color;
 
+//LO 7: GUI and event-driven programming.
+//Java Swing components are used to create an
+//interactive graphical user interface.
+
+/**
+ * Represents the graphical view of the Checkers game.
+ * Uses Java Swing to display the board, pieces, player turns,
+ * piece counts, status messages, and restart button.
+ */
 public class GameView extends JFrame {
 
     // Board dimensions
@@ -28,7 +37,11 @@ public class GameView extends JFrame {
    
 
 
-public GameView() {
+    /**
+     * Constructs and displays the Checkers game window,
+     * including the interactive board and game information.
+     */
+    public GameView() {
 
     setTitle("Two Player Checkers");
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -106,6 +119,13 @@ public GameView() {
 
 
     // Allow controller to listen for square clicks
+    /**
+     * Registers an action listener for a specified board square.
+     *
+     * @param row the row index of the square
+     * @param col the column index of the square
+     * @param listener the action listener to register
+     */
     public void addSquareListener(int row, int col, ActionListener listener) {
 
         squares[row][col].addActionListener(listener);
@@ -115,7 +135,17 @@ public GameView() {
 
 
 
-public void setSquareText(int row, int col, String text) {
+    /**
+     * Updates the displayed piece at a specified board position.
+     * Displays regular pieces and kings using different symbols
+     * and colors.
+     *
+     * @param row the row index of the square
+     * @param col the column index of the square
+     * @param text the piece identifier (R, B, RK, BK),
+     *             or an empty string for an empty square
+     */
+    public void setSquareText(int row, int col, String text) {
 
     squares[row][col].setText("");
 
@@ -137,7 +167,17 @@ public void setSquareText(int row, int col, String text) {
 }
 
     // Highlight a selected square
-    public void setSquareSelected(int row, int col, boolean selected) {
+    /**
+     * Highlights a selected board square or restores
+     * its original background color.
+     *
+     * @param row the row index of the square
+     * @param col the column index of the square
+     * @param selected true to highlight the square;
+     *                 false to restore its original color
+     */
+    public void setSquareSelected(int row, int col,
+                                  boolean selected) {
 
         if (selected) {
             squares[row][col].setBackground(Color.YELLOW);
@@ -155,20 +195,42 @@ public void setSquareText(int row, int col, String text) {
     }
 
     // Update whose turn it is
+    /**
+     * Updates the label indicating the current player's turn.
+     *
+     * @param text the turn information to display
+     */
     public void setTurnLabel(String text) {
         turnLabel.setText(text);
     }
 
     // Display game messages
+    /**
+     * Updates the status message displayed to the players.
+     *
+     * @param text the status message to display
+     */
     public void setStatus(String text) {
         statusLabel.setText(text);
     }
 
     // Allow controller to listen for restart clicks
+    /**
+     * Registers an action listener for the restart button.
+     *
+     * @param listener the action listener to register
+     */
     public void addRestartListener(ActionListener listener) {
         restartButton.addActionListener(listener);
     }
     
+    /**
+     * Updates the displayed number of remaining pieces
+     * for each player.
+     *
+     * @param redCount the number of remaining red pieces
+     * @param blackCount the number of remaining black pieces
+     */
     public void setPieceCounts(int redCount, int blackCount) {
 
         redCountLabel.setText("Red Pieces: " + redCount);

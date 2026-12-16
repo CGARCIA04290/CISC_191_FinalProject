@@ -6,16 +6,30 @@ import checkers.pieces.King;
 import checkers.pieces.Piece;
 import checkers.pieces.Man;
 
+/**
+ * Represents the eight-by-eight Checkers board.
+ * Stores and manages active pieces, validates movements,
+ * performs captures, and promotes regular pieces to kings.
+ */
 public class GameBoard {
 
     private static final int SIZE = 8;
 
-    // Store pieces on the board
+    // LO 2: Arrays.
+    // A two-dimensional array stores pieces according to
+    // their row and column positions on the game board.
     private Piece[][] board;
 
-    // Track all active pieces
+    // LO 8: Generic collections.
+    // A generic ArrayList dynamically stores all active
+    // Piece objects, including Man and King objects.
     private ArrayList<Piece> pieces;
 
+    
+    /**
+     * Constructs a new game board and initializes the
+     * collection of active pieces and their starting positions.
+     */
     public GameBoard() {
 
         board = new Piece[SIZE][SIZE];
@@ -26,6 +40,10 @@ public class GameBoard {
     }
 
     // Set up the starting positions
+    /**
+     * Places twelve red and twelve black regular pieces
+     * in their initial positions on the board.
+     */
     private void initializeBoard() {
 
         for (int row = 0; row < SIZE; row++) {
@@ -40,6 +58,9 @@ public class GameBoard {
                     );
 
                     board[row][col] = piece;
+                    // LO 8: Generic collections.
+                    // Adds a newly initialized piece to the collection
+                    // of active game pieces.
                     pieces.add(piece);
                 }
 
@@ -58,25 +79,54 @@ public class GameBoard {
     }
 
     // Retrieve a piece
+    /**
+     * Retrieves the piece at the specified board position.
+     *
+     * @param row the row index
+     * @param col the column index
+     * @return the piece at the specified position, or null
+     *         if the square is empty
+     */
     public Piece getPiece(int row, int col) {
 
         return board[row][col];
     }
 
     // Retrieve all active pieces
+    /**
+     * Returns the collection of all active pieces on the board.
+     *
+     * @return the ArrayList containing all active pieces
+     */
     public ArrayList<Piece> getPieces() {
 
         return pieces;
     }
 
     // Get total number of pieces
+    /**
+     * Returns the total number of active pieces on the board.
+     *
+     * @return the number of remaining pieces
+     */
     public int getPieceCount() {
 
         return pieces.size();
     }
 
 
-
+    /**
+     * Validates and performs a movement between two board positions.
+     * Removes captured pieces and promotes regular pieces to kings
+     * when they reach the opposite end of the board.
+     *
+     * @param fromRow the starting row
+     * @param fromCol the starting column
+     * @param toRow the destination row
+     * @param toCol the destination column
+     * @throws InvalidMoveException if the requested movement
+     *         violates the implemented movement rules
+     */
 public void movePiece(int fromRow, int fromCol,
                       int toRow, int toCol)
                       throws InvalidMoveException {
@@ -99,6 +149,9 @@ public void movePiece(int fromRow, int fromCol,
 
     // Check destination
     if (board[toRow][toCol] != null) {
+    	// LO 5: Exception handling.
+    	// Throws a custom exception when a movement
+    	// violates the rules of the game.
         throw new InvalidMoveException("That square is occupied.");
     }
 

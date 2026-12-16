@@ -9,6 +9,9 @@ import checkers.pieces.Piece;
  */
 public class GameModel {
 
+	// LO 3: Objects and classes.
+	// GameModel maintains has-a relationships with a
+	// GameBoard object and two Player objects.
     private GameBoard board;
     private Player redPlayer;
     private Player blackPlayer;

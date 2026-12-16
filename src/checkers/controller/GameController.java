@@ -10,6 +10,11 @@ import checkers.pieces.Piece;
 import checkers.pieces.King;
 import checkers.InvalidMoveException;
 
+/**
+ * Represents the controller of the Checkers game.
+ * Handles user interactions, communicates with the model,
+ * and updates the graphical user interface.
+ */
 public class GameController {
 
     private GameView view;
@@ -19,6 +24,12 @@ public class GameController {
     private int selectedRow = -1;
     private int selectedCol = -1;
 
+    /**
+     * Initializes the game model, connects it to the view,
+     * and registers event listeners for user interactions.
+     *
+     * @param view the graphical user interface of the game
+     */
     public GameController(GameView view) {
 
         this.view = view;
@@ -51,6 +62,14 @@ public class GameController {
 
     // Handle a square being clicked
 
+    /**
+     * Processes a player's click on a board square.
+     * Handles piece selection, movement attempts, invalid moves,
+     * and updates to the graphical interface.
+     *
+     * @param row the row index of the selected square
+     * @param col the column index of the selected square
+     */
     private void handleSquareClick(int row, int col) 
     {
     	if (model.isGameOver()) {
@@ -119,7 +138,11 @@ public class GameController {
 
 
     // Restart selection
-	private void restartGame() 
+    /**
+     * Restarts the game by resetting the model, clearing
+     * the stored selection, and updating the view.
+     */
+    private void restartGame() 
 	{
 
 		// Reset the model
@@ -140,6 +163,11 @@ public class GameController {
 	}
     
 
+    /**
+     * Updates the graphical representation of the board
+     * and remaining piece counts to reflect the current
+     * state of the game model.
+     */
     private void updateBoardDisplay() 
     {
 
