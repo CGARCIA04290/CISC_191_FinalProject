@@ -2,6 +2,11 @@ package checkers;
 
 import checkers.pieces.Piece;
 
+/**
+ * Represents the model of the Checkers game.
+ * Manages the game board, players, turns, piece counts,
+ * and win conditions.
+ */
 public class GameModel {
 
     private GameBoard board;
@@ -9,6 +14,10 @@ public class GameModel {
     private Player blackPlayer;
     private PlayerColor currentTurn;
 
+    /**
+     * Initializes a new game board and two players,
+     * with the red player taking the first turn.
+     */
     public GameModel() {
 
         board = new GameBoard();
@@ -19,27 +28,66 @@ public class GameModel {
         currentTurn = PlayerColor.RED;
     }
 
+    /**
+     * Returns the red player.
+     *
+     * @return the red player object
+     */
     public Player getRedPlayer() {
         return redPlayer;
     }
 
+    /**
+     * Returns the black player.
+     *
+     * @return the black player object
+     */
     public Player getBlackPlayer() {
         return blackPlayer;
     }
     
+    /**
+     * Returns the current game board.
+     *
+     * @return the game board object
+     */
     public GameBoard getBoard() {
         return board;
     }
 
+    /**
+     * Returns the color of the player whose turn it is.
+     *
+     * @return the current player's color
+     */
     public PlayerColor getCurrentTurn() {
         return currentTurn;
     }
 
+    /**
+     * Retrieves the piece at the specified board position.
+     *
+     * @param row the row index
+     * @param col the column index
+     * @return the piece at the specified position, or null
+     *         if the square is empty
+     */
     public Piece getPieceAt(int row, int col) {
         return board.getPiece(row, col);
     }
 
-
+    /**
+     * Attempts to move a piece on behalf of the current player.
+     * Updates the opponent's piece count if a capture occurs
+     * and switches turns after a successful move.
+     *
+     * @param fromRow the starting row
+     * @param fromCol the starting column
+     * @param toRow the destination row
+     * @param toCol the destination column
+     * @throws InvalidMoveException if the attempted move is invalid
+     *         or the game has already ended
+     */
 public void movePiece(int fromRow, int fromCol,
                       int toRow, int toCol)
                       throws InvalidMoveException {
@@ -87,6 +135,11 @@ public void movePiece(int fromRow, int fromCol,
 
 
 
+/**
+ * Determines whether either player has lost all their pieces.
+ *
+ * @return true if the game has ended; otherwise, false
+ */
 public boolean isGameOver() {
 
     // Check whether either player has lost all pieces
@@ -94,6 +147,12 @@ public boolean isGameOver() {
            blackPlayer.getPieceCount() == 0;
 }
 
+/**
+ * Determines the winner based on the remaining piece counts.
+ *
+ * @return a message identifying the winner or indicating
+ *         that the game is still in progress
+ */
 public String getWinner() {
 
     if (redPlayer.getPieceCount() == 0) {
@@ -109,6 +168,10 @@ public String getWinner() {
 
 
 
+/**
+ * Resets the game board, player piece counts, and current
+ * turn to their initial states.
+ */
 public void resetGame() {
 
     // Create a fresh board with 24 pieces
