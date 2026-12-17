@@ -24,8 +24,8 @@ public class Man extends Piece {
 	 */
 	public Man(PlayerColor color, int row, int col) {
 
-        super(color, row, col);
-    }
+		super(color, row, col);
+	}
 
 	/**
 	 * Determines whether the regular piece can move one
@@ -36,34 +36,34 @@ public class Man extends Piece {
 	 * @return true if the movement is permitted by the
 	 *         regular piece's movement rules; otherwise, false
 	 */
-    @Override
-    public boolean canMove(int newRow, int newCol) {
+	@Override
+	public boolean canMove(int newRow, int newCol) {
 
-        int rowDifference = newRow - getRow();
-        int colDifference = newCol - getCol();
+		int rowDifference = newRow - getRow();
+		int colDifference = newCol - getCol();
 
-        // Must move one square diagonally
-        if (Math.abs(colDifference) != 1) {
-            return false;
-        }
+		// Must move one square diagonally
+		if (Math.abs(colDifference) != 1) {
+			return false;
+		}
 
-        // Red moves upward
-        if (getColor() == PlayerColor.RED) {
-            return rowDifference == -1;
-        }
+		// Red moves upward
+		if (getColor() == PlayerColor.RED) {
+			return rowDifference == -1;
+		}
 
-        // Black moves downward
-        return rowDifference == 1;
-    }
+		// Black moves downward
+		return rowDifference == 1;
+	}
 
-    /**
-     * Indicates that this piece is not a king.
-     *
-     * @return false because this is a regular piece
-     */
-    @Override
-    public boolean isKing() {
-        return false;
-    }
+	/**
+	 * Indicates that this piece is not a king.
+	 *
+	 * @return false because this is a regular piece
+	 */
+	@Override
+	public boolean isKing() {
+		return false;
+	}
 }
 

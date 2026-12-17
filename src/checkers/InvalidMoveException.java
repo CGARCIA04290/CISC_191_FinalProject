@@ -9,7 +9,7 @@ package checkers;
  * movement or prohibited game action.
  */
 public class InvalidMoveException extends Exception {
-	 
+
 	/**
 	 * Constructs an exception with a message describing
 	 * the reason for the invalid move.
@@ -17,7 +17,7 @@ public class InvalidMoveException extends Exception {
 	 * @param message the description of the invalid move
 	 */
 	public InvalidMoveException(String message) 
-	 {
-	        super(message);
-	 }
+	{
+		super(message);
+	}
 }

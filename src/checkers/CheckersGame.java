@@ -21,16 +21,16 @@ public class CheckersGame {
 	 *
 	 * @param args command-line arguments (unused)
 	 */
-    public static void main(String[] args) {
+	public static void main(String[] args) {
 
-        SwingUtilities.invokeLater(() -> {
+		SwingUtilities.invokeLater(() -> {
 
-            // Create the graphical interface
-            GameView view = new GameView();
+			// Create the graphical interface
+			GameView view = new GameView();
 
-            // Connect the controller to the view
-            new GameController(view);
+			// Connect the controller to the view
+			new GameController(view);
 
-        });
-    }
+		});
+	}
 }

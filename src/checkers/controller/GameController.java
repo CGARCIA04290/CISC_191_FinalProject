@@ -17,132 +17,132 @@ import checkers.InvalidMoveException;
  */
 public class GameController {
 
-    private GameView view;
-    private GameModel model;
-    
-    // Remember the selected square
-    private int selectedRow = -1;
-    private int selectedCol = -1;
+	private GameView view;
+	private GameModel model;
 
-    /**
-     * Initializes the game model, connects it to the view,
-     * and registers event listeners for user interactions.
-     *
-     * @param view the graphical user interface of the game
-     */
-    public GameController(GameView view) {
+	// Remember the selected square
+	private int selectedRow = -1;
+	private int selectedCol = -1;
 
-        this.view = view;
-        this.model = new GameModel();
-        updateBoardDisplay();
+	/**
+	 * Initializes the game model, connects it to the view,
+	 * and registers event listeners for user interactions.
+	 *
+	 * @param view the graphical user interface of the game
+	 */
+	public GameController(GameView view) {
 
-        // Listen for clicks on all 64 squares
-        for (int row = 0; row < 8; row++) {
+		this.view = view;
+		this.model = new GameModel();
+		updateBoardDisplay();
 
-            for (int col = 0; col < 8; col++) {
+		// Listen for clicks on all 64 squares
+		for (int row = 0; row < 8; row++) {
 
-                final int r = row;
-                final int c = col;
+			for (int col = 0; col < 8; col++) {
 
-                view.addSquareListener(r, c,
-                    new ActionListener() {
+				final int r = row;
+				final int c = col;
 
-                        @Override
-                        public void actionPerformed(ActionEvent e) {
-                            handleSquareClick(r, c);
-                        }
-                    }
-                );
-            }
-        }
+				view.addSquareListener(r, c,
+						new ActionListener() {
 
-        // Listen for restart button
-        view.addRestartListener(e -> restartGame());
-    }
+					@Override
+					public void actionPerformed(ActionEvent e) {
+						handleSquareClick(r, c);
+					}
+				}
+						);
+			}
+		}
 
-    // Handle a square being clicked
+		// Listen for restart button
+		view.addRestartListener(e -> restartGame());
+	}
 
-    /**
-     * Processes a player's click on a board square.
-     * Handles piece selection, movement attempts, invalid moves,
-     * and updates to the graphical interface.
-     *
-     * @param row the row index of the selected square
-     * @param col the column index of the selected square
-     */
-    private void handleSquareClick(int row, int col) 
-    {
-    	if (model.isGameOver()) {
-    	    view.setStatus(model.getWinner());
-    	    return;
-    	}
-    	// First click: select a piece
-    	if (selectedRow == -1) {
+	// Handle a square being clicked
 
-    		Piece piece = model.getPieceAt(row, col);
+	/**
+	 * Processes a player's click on a board square.
+	 * Handles piece selection, movement attempts, invalid moves,
+	 * and updates to the graphical interface.
+	 *
+	 * @param row the row index of the selected square
+	 * @param col the column index of the selected square
+	 */
+	private void handleSquareClick(int row, int col) 
+	{
+		if (model.isGameOver()) {
+			view.setStatus(model.getWinner());
+			return;
+		}
+		// First click: select a piece
+		if (selectedRow == -1) {
 
-    		if (piece == null) {
-    			view.setStatus("Select a square containing a piece.");
-    			return;
-    		}
+			Piece piece = model.getPieceAt(row, col);
 
-    		if (piece.getColor() != model.getCurrentTurn()) {
-    			view.setStatus("That is not your piece!");
-    			return;
-    		}
+			if (piece == null) {
+				view.setStatus("Select a square containing a piece.");
+				return;
+			}
 
-    		selectedRow = row;
-    		selectedCol = col;
+			if (piece.getColor() != model.getCurrentTurn()) {
+				view.setStatus("That is not your piece!");
+				return;
+			}
 
-    		view.setSquareSelected(row, col, true);
-    		view.setStatus("Piece selected. Choose a destination.");
+			selectedRow = row;
+			selectedCol = col;
 
-    	} else {
+			view.setSquareSelected(row, col, true);
+			view.setStatus("Piece selected. Choose a destination.");
 
-    		// Second click: attempt to move
-    		try {
+		} else {
 
-            model.movePiece(selectedRow, selectedCol, row, col);
+			// Second click: attempt to move
+			try {
 
-            // Refresh the board
-            updateBoardDisplay();
-          ///////  
-            if (model.isGameOver()) {
+				model.movePiece(selectedRow, selectedCol, row, col);
 
-                view.setStatus(model.getWinner());
+				// Refresh the board
+				updateBoardDisplay();
+				///////  
+				if (model.isGameOver()) {
 
-            } else {
+					view.setStatus(model.getWinner());
 
-                view.setTurnLabel(model.getCurrentTurn() + "'s Turn");
-                view.setStatus("Move successful!");
+				} else {
 
-            }
-            // Update the turn label
-            view.setTurnLabel(model.getCurrentTurn() + "'s Turn");
+					view.setTurnLabel(model.getCurrentTurn() + "'s Turn");
+					view.setStatus("Move successful!");
 
-            view.setStatus("Move successful!");
+				}
+				// Update the turn label
+				view.setTurnLabel(model.getCurrentTurn() + "'s Turn");
 
-    		} catch (InvalidMoveException e) {
+				view.setStatus("Move successful!");
 
-            view.setStatus(e.getMessage());
+			} catch (InvalidMoveException e) {
 
-    		}
+				view.setStatus(e.getMessage());
 
-    		// Clear selection
-    		view.setSquareSelected(selectedRow, selectedCol, false);
+			}
 
-    		selectedRow = -1;
-    		selectedCol = -1;
-    	}
-    }
+			// Clear selection
+			view.setSquareSelected(selectedRow, selectedCol, false);
+
+			selectedRow = -1;
+			selectedCol = -1;
+		}
+	}
 
 
-    // Restart selection
-    /**
-     * Restarts the game by resetting the model, clearing
-     * the stored selection, and updating the view.
-     */
-    private void restartGame() 
+	// Restart selection
+	/**
+	 * Restarts the game by resetting the model, clearing
+	 * the stored selection, and updating the view.
+	 */
+	private void restartGame() 
 	{
 
 		// Reset the model
@@ -161,52 +161,52 @@ public class GameController {
 
 
 	}
-    
 
-    /**
-     * Updates the graphical representation of the board
-     * and remaining piece counts to reflect the current
-     * state of the game model.
-     */
-    private void updateBoardDisplay() 
-    {
 
-    	for (int row = 0; row < 8; row++) 
-    	{
-    		for (int col = 0; col < 8; col++) 
-    		{
-    			Piece piece = model.getPieceAt(row, col);
+	/**
+	 * Updates the graphical representation of the board
+	 * and remaining piece counts to reflect the current
+	 * state of the game model.
+	 */
+	private void updateBoardDisplay() 
+	{
 
-    			if (piece == null) 
-    			{
-    				view.setSquareText(row, col, "");
-    			} 
-    			else if (piece.getColor() == PlayerColor.RED)
-    			{
-                if (piece instanceof King) 
-                {
-                    view.setSquareText(row, col, "RK");
-                } else 
-                {
-                    view.setSquareText(row, col, "R");
-                }
+		for (int row = 0; row < 8; row++) 
+		{
+			for (int col = 0; col < 8; col++) 
+			{
+				Piece piece = model.getPieceAt(row, col);
 
-    			} else {
+				if (piece == null) 
+				{
+					view.setSquareText(row, col, "");
+				} 
+				else if (piece.getColor() == PlayerColor.RED)
+				{
+					if (piece instanceof King) 
+					{
+						view.setSquareText(row, col, "RK");
+					} else 
+					{
+						view.setSquareText(row, col, "R");
+					}
 
-                if (piece instanceof King) 
-                {
-                    view.setSquareText(row, col, "BK");
-                } else {
-                    view.setSquareText(row, col, "B");
-                		}
-    					}
-    		}
-    	}
-    	view.setPieceCounts(
-    		    model.getRedPlayer().getPieceCount(),
-    		    model.getBlackPlayer().getPieceCount());
-    }
+				} else {
 
-    
+					if (piece instanceof King) 
+					{
+						view.setSquareText(row, col, "BK");
+					} else {
+						view.setSquareText(row, col, "B");
+					}
+				}
+			}
+		}
+		view.setPieceCounts(
+				model.getRedPlayer().getPieceCount(),
+				model.getBlackPlayer().getPieceCount());
+	}
+
+
 }
 

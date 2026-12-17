@@ -17,8 +17,8 @@ public class King extends Piece {
 	 */
 	public King(PlayerColor color, int row, int col) {
 
-        super(color, row, col);
-    }
+		super(color, row, col);
+	}
 
 	/**
 	 * Determines whether the king can move one square
@@ -29,23 +29,23 @@ public class King extends Piece {
 	 * @return true if the movement is permitted by the
 	 *         king's movement rules; otherwise, false
 	 */
-    @Override
-    public boolean canMove(int newRow, int newCol) {
+	@Override
+	public boolean canMove(int newRow, int newCol) {
 
-        int rowDifference = Math.abs(newRow - getRow());
-        int colDifference = Math.abs(newCol - getCol());
+		int rowDifference = Math.abs(newRow - getRow());
+		int colDifference = Math.abs(newCol - getCol());
 
-        // Kings can move one square diagonally
-        return rowDifference == 1 && colDifference == 1;
-    }
+		// Kings can move one square diagonally
+		return rowDifference == 1 && colDifference == 1;
+	}
 
-    /**
-     * Indicates that this piece is a king.
-     *
-     * @return true because this piece is a king
-     */
-    @Override
-    public boolean isKing() {
-        return true;
-    }
+	/**
+	 * Indicates that this piece is a king.
+	 *
+	 * @return true because this piece is a king
+	 */
+	@Override
+	public boolean isKing() {
+		return true;
+	}
 }

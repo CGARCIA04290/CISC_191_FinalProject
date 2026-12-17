@@ -5,6 +5,6 @@ package checkers;
  * in the Checkers game.
  */
 public enum PlayerColor {
-RED,
-BLACK
+	RED,
+	BLACK
 }
